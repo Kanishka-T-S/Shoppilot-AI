@@ -37,6 +37,7 @@ jobs:
       DB_NAME: shoppilot_test_db
       DB_USER: postgres
       DB_PASSWORD: ci_test_password
+      PYTHONPATH: ${{ github.workspace }}/backend
       RAZORPAY_MODE: test
       GEMINI_API_KEY: ""
 
@@ -94,4 +95,3 @@ jobs:
 
       - name: Build Next.js production bundle
         run: npm run build
-
