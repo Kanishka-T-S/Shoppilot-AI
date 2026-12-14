@@ -3,10 +3,10 @@ name: ShopPilot AI CI
 on:
   push:
     branches:
-      - master
+      - main
   pull_request:
     branches:
-      - master
+      - main
 
 jobs:
   backend:
@@ -94,3 +94,4 @@ jobs:
 
       - name: Build Next.js production bundle
         run: npm run build
+
