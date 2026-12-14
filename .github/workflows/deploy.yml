@@ -1,0 +1,37 @@
+name: ShopPilot AI Manual Deploy (Template)
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target deployment environment
+        required: true
+        type: choice
+        options:
+          - staging
+          - production
+      component:
+        description: Component to deploy
+        required: true
+        type: choice
+        options:
+          - all
+          - backend
+          - frontend
+
+jobs:
+  prepare-deploy:
+    name: Manual Deployment Gate
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify hosting target is configured
+        run: |
+          echo "Manual deployment requested for environment=${{ inputs.environment }}, component=${{ inputs.component }}."
+          echo "No hosting provider or deployment credentials are configured in this template."
+          echo "Configure your hosting provider CLI, database migration step, and GitHub Environment secrets before enabling deployment."
+          exit 1
