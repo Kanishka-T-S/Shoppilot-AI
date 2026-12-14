@@ -131,7 +131,6 @@ pytest==9.1.1
 python-dateutil==2.9.0.post0
 python-dotenv==1.2.3
 python-json-logger==4.2.0
-pywin32==312
 pywinpty==3.0.5
 PyYAML==6.0.3
 pyzmq==27.2.0
